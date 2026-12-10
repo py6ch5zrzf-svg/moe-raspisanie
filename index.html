@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#17202a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Моё расписание">
-<title>Моё расписание 9.8.7</title><script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<title>Моё расписание 9.8.8</title><script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png"><link rel="icon" href="./icon.svg" type="image/svg+xml"><style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f3f5f7;color:#18222c}header{background:#17202a;color:white;padding:15px 18px;position:sticky;top:0;z-index:20}header h1{margin:0;font-size:21px}header small{opacity:.72}nav{display:flex;gap:6px;overflow:auto;background:white;padding:8px;position:sticky;top:63px;z-index:19;border-bottom:1px solid #ddd}nav button{white-space:nowrap;border:0;border-radius:9px;padding:9px 12px;font-weight:650}nav button.active{background:#17202a;color:white}main{max-width:1300px;margin:auto;padding:14px}.page{display:none}.page.active{display:block}.card{background:white;border:1px solid #e0e5e9;border-radius:13px;padding:15px;margin-bottom:13px;box-shadow:0 2px 8px #00000009}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.grid{grid-template-columns:1fr}}label{display:block;font-size:12px;font-weight:700;margin-bottom:4px}input,select,textarea{width:100%;padding:9px;border:1px solid #cbd3da;border-radius:8px;font:inherit;background:white}button{border:1px solid #ccd3d9;background:white;border-radius:8px;padding:7px 10px;cursor:pointer}.primary{background:#2563eb;color:white;border:0;font-weight:700}.danger{background:#fee2e2;color:#991b1b;border:0}.success{background:#dcfce7;color:#166534;border:0}.actions{display:flex;gap:7px;flex-wrap:wrap}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.muted{color:#68737d}.note{background:#f8fafc;padding:10px;border-radius:9px;font-size:13px}.week{display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:7px;overflow:auto}.day{background:#e9edf1;border-radius:11px;padding:7px;min-height:280px}.day.today{outline:2px solid #2563eb}.day h3{font-size:13px;margin:3px}.lesson{background:white;border-left:4px solid #2563eb;border-radius:9px;padding:8px;margin:7px 0}.lesson.done{border-left-color:#16a34a;opacity:.72}.lesson.conflict{border-left-color:#dc2626;background:#fff7f7}.lesson strong,.lesson b{display:block}.lesson small{display:block;color:#64707b;margin-top:3px}.lesson button{font-size:11px;margin-top:6px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%}th,td{padding:7px;border-bottom:1px solid #e7eaed;text-align:left;font-size:12px;white-space:nowrap}th{background:#f7f8f9}.stat{font-size:25px;font-weight:800}.empty{text-align:center;padding:20px;color:#7b858f}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.tabs button.active{background:#2563eb;color:white}.mark{width:65px}.att{width:70px}.drop{border:2px dashed #b8c1c9;border-radius:10px;padding:22px;text-align:center;background:#fafbfc}.homegrid{display:grid;grid-template-columns:2fr 1fr;gap:13px}@media(max-width:800px){.homegrid{grid-template-columns:1fr}}
 @media print{header,nav,.actions,.page:not(.active){display:none!important}main{max-width:none;padding:0}.card{box-shadow:none;border:0}.week{overflow:visible;grid-template-columns:repeat(7,1fr);font-size:10px}.day{min-height:0;break-inside:avoid}}
 .lesson-open{display:block;width:100%;border:0;background:transparent;text-align:left;color:inherit;font:inherit;padding:0}.lesson .lesson-open{font-size:inherit;margin:0}.lesson-open:focus-visible{outline:2px solid #2563eb;outline-offset:3px}.lesson-open .journal-link{color:#2563eb;font-weight:700;margin-top:7px}@media print{.journal-link{display:none}}
 </style><link rel="manifest" href="./manifest.json"></head><body>
-<header><h1>📚 Моё расписание 9.8.7</h1><small>4 рабочие программы · КТП → расписание → журнал → ведомость</small></header>
+<header><h1>📚 Моё расписание 9.8.8</h1><small>4 рабочие программы · КТП → расписание → журнал → ведомость</small></header>
 <nav><button class="active" data-p="home">Главная</button><button data-p="programs">Учебные программы</button><button data-p="schedule">Расписание</button><button data-p="add">＋ Занятие</button><button data-p="groups">Группы</button><button data-p="students">Студенты</button><button data-p="subjects">Дисциплины</button><button data-p="ktp">КТП</button><button data-p="journal">Журнал</button><button data-p="reports">Ведомости</button><button data-p="excel">Excel</button><button data-p="settings">Настройки</button></nav>
 <main>
 <section id="home" class="page active"><div class="card"><div class="row"><div><h2 style="margin:0">Рабочий стол преподавателя</h2><span id="homeTerm" class="muted"></span></div><button class="primary" onclick="show('add')">＋ Добавить занятие</button></div></div><div class="homegrid"><div class="card"><h2>Сегодня</h2><div id="todayLessons"></div></div><div><div id="homeStats" class="grid" style="grid-template-columns:1fr 1fr"></div><div class="card"><h3>Учебная нагрузка</h3><div id="semesterStats"></div></div></div></div></section>
@@ -532,6 +532,49 @@ function installNov23Schedule(){
   if(added>0)weekDate=new Date("2026-11-23T12:00:00");
 }
 
+function installDec14Schedule(){
+  if(data._dec14ScheduleInstalled) return;
+  const rows=[
+    ["2026-12-14","1","ЧС-02-25","Основы топографии","310"],
+    ["2026-12-14","2","ЧС-02-25","Основы топографии","310"],
+    ["2026-12-14","3","ЧС-02-25","Основы производственных систем","310"],
+    ["2026-12-14","4","ЧС-02-25","Инженерная графика","310"],
+    ["2026-12-15","1","СЭЗ-01/1-26","Физическая культура","с/з"],
+    ["2026-12-15","2","ТГ-01-26","Физическая культура","с/з"],
+    ["2026-12-15","3","ЗЧС-01-26","Физическая культура","с/з"],
+    ["2026-12-15","4","СП-01-26","Физическая культура","с/з"],
+    ["2026-12-16","3","ОПУТ-02-25","Инженерная графика","304"],
+    ["2026-12-16","4","ОПУТ-02-25","Инженерная графика","304"],
+    ["2026-12-16","5","ОПУТ-02-25","Инженерная графика","304"],
+    ["2026-12-17","1","ЧС-02-25","Кураторский час","310"],
+    ["2026-12-17","2","ЧС-02-25","Основы топографии","310"],
+    ["2026-12-17","3","ЧС-02-25","Основы топографии","310"],
+    ["2026-12-17","4","ЧС-02-25","Инженерная графика","310"],
+    ["2026-12-18","1","СЭЗ-01/1-26","Физическая культура","с/з"],
+    ["2026-12-18","2","ПКД-01-26","Физическая культура","с/з"],
+    ["2026-12-18","3","СП-01-26","Физическая культура","с/з"]
+  ];
+  // Keep the existing journal group identifier for the spelling used in older imports.
+  const aliases=g=>g==="СЭЗ-01/1-26"?[g,"СЭЗС-01/1-26"]:[g];
+  for(const [date,period,sourceGroup,subject,room] of rows){
+    const names=aliases(sourceGroup);
+    const group=names.find(g=>data.students.some(s=>s.group===g)) ||
+      names.find(g=>data.groups.includes(g)) || sourceGroup;
+    const existing=data.lessons.find(l=>l.date===date && String(l.period)===period &&
+      names.includes(l.group) && l.subject===subject && (!l.teacher || teacherMatches(l.teacher)));
+    if(existing) continue;
+    const times=data.periods.find(p=>String(p[0])===period && p[1] && p[2]>p[1]) ||
+      DEFAULT_DATA.periods.find(p=>String(p[0])===period);
+    data.lessons.push({id:uid(),date,period,semester:1,start:times[1],end:times[2],
+      group,subject,room,teacher:TEACHER_FILTER,topic:"",ktpId:"",ktpNum:"",done:false});
+    if(!data.groups.includes(group)) data.groups.push(group);
+    if(!data.subjects.includes(subject)) data.subjects.push(subject);
+  }
+  data._dec14ScheduleInstalled=true;
+  save();
+  weekDate=new Date(2026,11,14,12);
+}
+
 function installDec7Schedule(){
   if(data._dec7ScheduleInstalled) return;
   const rows=[
@@ -605,8 +648,9 @@ installNov2026Schedule();
 installNov16Schedule();
 installNov23Schedule();
 installDec7Schedule();
+installDec14Schedule();
 render();resetLessonForm();
 if(MIGRATED_FROM)console.info("Моё расписание 9.8: данные перенесены из",MIGRATED_FROM);
 </script><script>
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=9.8.7").catch(()=>{}))}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=9.8.8").catch(()=>{}))}
 </script></body></html>
